@@ -20,6 +20,7 @@
 #include <linux/slab.h>
 #include <linux/list.h>
 #include <linux/pci.h>
+#include <linux/version.h>
 #include <linux/uaccess.h>
 #include "import-helper.h"
 
@@ -348,6 +349,10 @@ module_exit(import_helper_dev_exit);
 
 MODULE_AUTHOR("Samiullah Khawaja <skhawaja@google.com>");
 #ifdef MODULE_IMPORT_NS
-MODULE_IMPORT_NS(DMA_BUF);
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 13, 0))
+	MODULE_IMPORT_NS("DMA_BUF");
+#else
+	MODULE_IMPORT_NS(DMA_BUF);
+#endif
 #endif
 MODULE_LICENSE("GPL");
